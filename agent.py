@@ -5,7 +5,7 @@ from livekit.agents import AgentServer, AgentSession, Agent
 
 from livekit.plugins import silero
 from livekit.plugins.turn_detector.multilingual import MultilingualModel
-from livekit.plugins.openai import OpenAI
+from livekit.plugins.openai import LLM  # ← changed from OpenAI to LLM
 
 load_dotenv(".env")
 
@@ -31,10 +31,7 @@ async def my_agent(ctx: agents.JobContext):
 
     session = AgentSession(
         stt="deepgram/nova-3:multi",
-        # CLOUD LLM
-        llm=OpenAI(
-            model="gpt-4.1-mini",
-        ),
+        llm=LLM(model="gpt-4.1-mini"),  # ← changed from OpenAI(...) to LLM(...)
         tts="cartesia/sonic-3",
         vad=silero.VAD.load(),
         turn_detection=MultilingualModel(),
